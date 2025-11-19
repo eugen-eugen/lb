@@ -70,11 +70,11 @@ const allFoods = [
   { id: 68, name: "der Hummer", emoji: "🦞" },
   { id: 69, name: "die Krabbe", emoji: "🦀" },
   { id: 70, name: "das Steak", emoji: "🥩" },
-  { id: 71, name: "der Spieß", emoji: "�串" },
+  { id: 71, name: "der Spieß", emoji: "🍢" },
   { id: 72, name: "der Döner", emoji: "🥙" },
   { id: 73, name: "das Falafel", emoji: "🧆" },
-  { id: 74, name: "der Salat", emoji: "🥗" },
-  { id: 75, name: "die Suppe", emoji: "🥣" },
+  { id: 74, name: "der Blattsalat", emoji: "🥗" },
+  { id: 75, name: "die Schüssel", emoji: "🥣" },
   { id: 76, name: "das Ramen", emoji: "🍜" },
   { id: 77, name: "die Spaghetti", emoji: "🍝" },
   { id: 78, name: "der Eistee", emoji: "🧃" },
@@ -87,19 +87,19 @@ const allFoods = [
   { id: 85, name: "das Bonbon", emoji: "🍬" },
   { id: 86, name: "der Lolli", emoji: "🍭" },
   { id: 87, name: "die Schokoladentafel", emoji: "🍫" },
-  { id: 88, name: "der Kaugummi", emoji: "🍬" },
+  { id: 88, name: "der Kaugummi", emoji: "🫧" },
   { id: 89, name: "das Getränk", emoji: "🥤" },
   { id: 90, name: "der Kaffee", emoji: "☕" },
   { id: 91, name: "der Tee", emoji: "🍵" },
   { id: 92, name: "die Flasche", emoji: "🍾" },
   { id: 93, name: "das Wasser", emoji: "💧" },
-  { id: 94, name: "der Saft", emoji: "🧃" },
-  { id: 95, name: "der Smoothie", emoji: "🥤" },
-  { id: 96, name: "die Marmelade", emoji: "🍯" },
-  { id: 97, name: "die Sahne", emoji: "🥛" },
+  { id: 94, name: "der Saft", emoji: "🧋" },
+  { id: 95, name: "der Smoothie", emoji: "🍹" },
+  { id: 96, name: "die Marmelade", emoji: "🫙" },
+  { id: 97, name: "die Sahne", emoji: "🍶" },
   { id: 98, name: "der Joghurt", emoji: "🥛" },
-  { id: 99, name: "das Müsli", emoji: "🥣" },
-  { id: 100, name: "die Cornflakes", emoji: "🥣" },
+  { id: 99, name: "das Müsli", emoji: "🥜" },
+  { id: 100, name: "die Cornflakes", emoji: "🌾" },
 ];
 
 // Aktuell angezeigte Lebensmittel und Klick-Zähler
@@ -173,7 +173,7 @@ function openModal(food) {
   modalName.textContent = food.name;
 
   modal.classList.add("active");
-  
+
   // Timer für automatisches Schließen nach 15 Sekunden
   if (modalCloseTimer) {
     clearTimeout(modalCloseTimer);
@@ -187,7 +187,7 @@ function openModal(food) {
 function closeModal() {
   const modal = document.getElementById("modal");
   modal.classList.remove("active");
-  
+
   // Timer löschen
   if (modalCloseTimer) {
     clearTimeout(modalCloseTimer);
