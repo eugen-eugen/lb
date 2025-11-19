@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lebensmittelquiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lebensmittelquiz</h1>
+            <p>Klicke auf ein Lebensmittel, um es zu lernen!</p>
+            <div class="stats">
+                <span>Klicks: <strong id="click-count">0</strong> / 10</span>
+                <span>Lebensmittel: <strong>40</strong> von 100</span>
+            </div>
+        </header>
+        
+        <main>
+            <div id="food-grid" class="food-grid">
+                <!-- Hier werden die Lebensmittelbilder dynamisch eingefügt -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal für vergrößerte Ansicht -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-emoji"></div>
+            <div class="modal-name"></div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
