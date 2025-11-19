@@ -49,6 +49,31 @@ header p {
     color: #667eea;
 }
 
+.button-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.game-btn {
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
 .food-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -163,6 +188,170 @@ header p {
     50% { transform: scale(1.05); }
 }
 
+/* Memo-Spiel Styles */
+.memo-game {
+    padding: 20px;
+}
+
+.memo-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.memo-header h2 {
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.memo-header p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.memo-stats {
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+.memo-stats strong {
+    color: #667eea;
+    font-size: 1.3em;
+}
+
+.memo-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.memo-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.memo-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 200px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    font-size: 1.1em;
+}
+
+.memo-card.emoji {
+    font-size: 60px;
+}
+
+.memo-card:hover:not(.matched):not(.selected) {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-color: #667eea;
+}
+
+.memo-card.selected {
+    background: #e3f2fd;
+    border-color: #2196f3;
+    transform: scale(1.05);
+}
+
+.memo-card.matched {
+    background: #e8f5e9;
+    border-color: #4caf50;
+    opacity: 0.7;
+    cursor: default;
+}
+
+.memo-card.wrong {
+    background: #ffebee;
+    border-color: #f44336;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Splash-Screen */
+.splash {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+    animation: fadeIn 0.5s ease;
+}
+
+.splash.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.splash-content {
+    text-align: center;
+    animation: bounceIn 0.8s ease;
+}
+
+.splash-emoji {
+    font-size: 150px;
+    margin-bottom: 20px;
+    animation: rotate 2s ease-in-out infinite;
+}
+
+.splash-content h2 {
+    font-size: 4em;
+    color: white;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.splash-content p {
+    font-size: 2em;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes rotate {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-15deg);
+    }
+    75% {
+        transform: rotate(15deg);
+    }
+}
+
 @media (max-width: 768px) {
     .food-grid {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -189,5 +378,31 @@ header p {
         top: -40px;
         right: -20px;
         font-size: 40px;
+    }
+    
+    .memo-grid {
+        gap: 20px;
+    }
+    
+    .memo-card {
+        min-width: 150px;
+        padding: 15px;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .splash-emoji {
+        font-size: 100px;
+    }
+    
+    .splash-content h2 {
+        font-size: 2.5em;
+    }
+    
+    .splash-content p {
+        font-size: 1.5em;
     }
 }

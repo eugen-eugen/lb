@@ -15,11 +15,33 @@
                 <span>Klicks: <strong id="click-count">0</strong> / 10</span>
                 <span>Lebensmittel: <strong>40</strong> von 100</span>
             </div>
+            <div class="button-container">
+                <button id="memo-btn" class="game-btn">🎮 Memo-Spiel starten</button>
+                <button id="quiz-btn" class="game-btn" style="display:none;">📚 Zurück zum Quiz</button>
+            </div>
         </header>
         
         <main>
             <div id="food-grid" class="food-grid">
                 <!-- Hier werden die Lebensmittelbilder dynamisch eingefügt -->
+            </div>
+            
+            <div id="memo-game" class="memo-game" style="display:none;">
+                <div class="memo-header">
+                    <h2>Memo-Spiel</h2>
+                    <p>Finde die richtigen Paare! Klicke ein Bild und dann den passenden Namen.</p>
+                    <div class="memo-stats">
+                        <span>Gefunden: <strong id="memo-score">0</strong> / 4</span>
+                    </div>
+                </div>
+                <div class="memo-grid">
+                    <div class="memo-column" id="memo-emojis">
+                        <!-- Emojis werden hier eingefügt -->
+                    </div>
+                    <div class="memo-column" id="memo-names">
+                        <!-- Namen werden hier eingefügt -->
+                    </div>
+                </div>
             </div>
         </main>
     </div>
@@ -30,6 +52,15 @@
             <span class="close-btn">&times;</span>
             <div class="modal-emoji"></div>
             <div class="modal-name"></div>
+        </div>
+    </div>
+    
+    <!-- Splash-Screen für Gratulation -->
+    <div id="splash" class="splash">
+        <div class="splash-content">
+            <div class="splash-emoji">🎉</div>
+            <h2>Gratulation!</h2>
+            <p>Alle Paare gefunden!</p>
         </div>
     </div>
     

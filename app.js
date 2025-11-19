@@ -106,12 +106,19 @@ const allFoods = [
 let currentFoods = [];
 let clickCount = 0;
 
+// Memo-Spiel Variablen
+let memoFoods = [];
+let selectedEmoji = null;
+let selectedName = null;
+let matchedPairs = 0;
+
 // Initialisierung beim Laden der Seite
 document.addEventListener("DOMContentLoaded", () => {
   selectRandomFoods();
   renderFoodGrid();
   setupModal();
   updateClickCounter();
+  setupGameButtons();
 });
 
 // Zufällige 40 Lebensmittel auswählen
@@ -235,4 +242,176 @@ function createFoodItem(food) {
   });
 
   return div;
+}
+
+// ========== MEMO-SPIEL ==========
+
+// Button Setup
+function setupGameButtons() {
+  const memoBtn = document.getElementById("memo-btn");
+  const quizBtn = document.getElementById("quiz-btn");
+
+  memoBtn.addEventListener("click", startMemoGame);
+  quizBtn.addEventListener("click", backToQuiz);
+}
+
+// Memo-Spiel starten
+function startMemoGame() {
+  // UI umschalten
+  document.getElementById("food-grid").style.display = "none";
+  document.getElementById("memo-game").style.display = "block";
+  document.getElementById("memo-btn").style.display = "none";
+  document.getElementById("quiz-btn").style.display = "inline-block";
+
+  // 4 zufällige Lebensmittel auswählen
+  const shuffled = [...allFoods].sort(() => Math.random() - 0.5);
+  memoFoods = shuffled.slice(0, 4);
+
+  // Spiel zurücksetzen
+  selectedEmoji = null;
+  selectedName = null;
+  matchedPairs = 0;
+
+  renderMemoGame();
+}
+
+// Zurück zum Quiz
+function backToQuiz() {
+  document.getElementById("food-grid").style.display = "grid";
+  document.getElementById("memo-game").style.display = "none";
+  document.getElementById("memo-btn").style.display = "inline-block";
+  document.getElementById("quiz-btn").style.display = "none";
+}
+
+// Memo-Spiel rendern
+function renderMemoGame() {
+  const emojiContainer = document.getElementById("memo-emojis");
+  const nameContainer = document.getElementById("memo-names");
+
+  emojiContainer.innerHTML = "";
+  nameContainer.innerHTML = "";
+
+  // Emojis mischen
+  const shuffledEmojis = [...memoFoods].sort(() => Math.random() - 0.5);
+
+  // Namen mischen
+  const shuffledNames = [...memoFoods].sort(() => Math.random() - 0.5);
+
+  // Emoji-Karten erstellen
+  shuffledEmojis.forEach((food) => {
+    const card = document.createElement("div");
+    card.className = "memo-card emoji";
+    card.textContent = food.emoji;
+    card.dataset.id = food.id;
+    card.addEventListener("click", () => selectEmojiCard(card, food));
+    emojiContainer.appendChild(card);
+  });
+
+  // Namen-Karten erstellen
+  shuffledNames.forEach((food) => {
+    const card = document.createElement("div");
+    card.className = "memo-card name";
+    card.textContent = food.name;
+    card.dataset.id = food.id;
+    card.addEventListener("click", () => selectNameCard(card, food));
+    nameContainer.appendChild(card);
+  });
+
+  updateMemoScore();
+}
+
+// Emoji-Karte auswählen
+function selectEmojiCard(card, food) {
+  // Ignoriere bereits gematchte Karten
+  if (card.classList.contains("matched")) return;
+
+  // Wenn bereits eine Emoji-Karte ausgewählt ist, deselektiere sie
+  if (selectedEmoji && selectedEmoji.card !== card) {
+    selectedEmoji.card.classList.remove("selected");
+  }
+
+  // Neue Auswahl
+  selectedEmoji = { card, food };
+  card.classList.add("selected");
+
+  // Prüfe auf Match
+  checkMatch();
+}
+
+// Namen-Karte auswählen
+function selectNameCard(card, food) {
+  // Ignoriere bereits gematchte Karten
+  if (card.classList.contains("matched")) return;
+
+  // Wenn bereits eine Namen-Karte ausgewählt ist, deselektiere sie
+  if (selectedName && selectedName.card !== card) {
+    selectedName.card.classList.remove("selected");
+  }
+
+  // Neue Auswahl
+  selectedName = { card, food };
+  card.classList.add("selected");
+
+  // Prüfe auf Match
+  checkMatch();
+}
+
+// Prüfe auf Match
+function checkMatch() {
+  // Beide Karten müssen ausgewählt sein
+  if (!selectedEmoji || !selectedName) return;
+
+  const emojiCard = selectedEmoji.card;
+  const nameCard = selectedName.card;
+
+  // Prüfe ob IDs übereinstimmen
+  if (selectedEmoji.food.id === selectedName.food.id) {
+    // Richtiges Paar!
+    emojiCard.classList.remove("selected");
+    nameCard.classList.remove("selected");
+    emojiCard.classList.add("matched");
+    nameCard.classList.add("matched");
+
+    matchedPairs++;
+    updateMemoScore();
+
+    // Zurücksetzen
+    selectedEmoji = null;
+    selectedName = null;
+
+    // Prüfe ob alle Paare gefunden wurden
+    if (matchedPairs === 4) {
+      setTimeout(() => {
+        showSplash();
+      }, 500);
+    }
+  } else {
+    // Falsches Paar
+    emojiCard.classList.add("wrong");
+    nameCard.classList.add("wrong");
+
+    setTimeout(() => {
+      emojiCard.classList.remove("selected", "wrong");
+      nameCard.classList.remove("selected", "wrong");
+      selectedEmoji = null;
+      selectedName = null;
+    }, 1000);
+  }
+}
+
+// Memo-Score aktualisieren
+function updateMemoScore() {
+  document.getElementById("memo-score").textContent = matchedPairs;
+}
+
+// Splash-Screen anzeigen
+function showSplash() {
+  const splash = document.getElementById("splash");
+  splash.classList.add("active");
+
+  // Nach 10 Sekunden zurück zum Quiz
+  setTimeout(() => {
+    splash.classList.remove("active");
+    backToQuiz();
+  }, 10000);
 }
